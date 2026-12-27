@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',Arial,sans-serif; }
+
+body { background:#faf8ff; color:#211747; }
+.container { display:flex; min-height:100vh; }
+
+.sidebar {
+  width:240px; padding:35px 20px;
+  background:white; border-right:1px solid #eee7ff;
+}
+.logo { color:#7138db; font-size:25px; font-weight:800; margin-bottom:65px; }
+nav a {
+  display:block; padding:16px; margin:10px 0;
+  text-decoration:none; color:#51476d;
+  border-radius:14px; font-weight:600;
+}
+nav a.active, nav a:hover { background:#eee5ff; color:#7138db; }
+
+main { flex:1; padding:40px; max-width:1250px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+header h1 { font-size:32px; }
+header p { color:#817797; margin-top:8px; }
+
+.date { background:white; padding:13px 18px; border-radius:25px; }
+
+.balance {
+  padding:35px; border-radius:22px; color:white;
+  background:linear-gradient(120deg,#6028bd,#9455e9);
+  box-shadow:0 12px 30px #8147d52b;
+  margin-bottom:25px;
+}
+.balance p { font-size:17px; }
+.balance h2 { font-size:42px; margin:15px 0; }
+
+.stats { display:flex; gap:20px; margin-bottom:25px; }
+.card {
+  flex:1; padding:25px; background:white;
+  border:1px solid #eee7ff; border-radius:20px;
+  box-shadow:0 5px 20px #6c42a20b;
+}
+.card p { color:#817797; margin-bottom:12px; }
+.income { color:#15966b; }
+.expense { color:#ec3979; }
+
+.transactions { background:white; padding:25px; border-radius:20px; }
+.transactions h2 { margin-bottom:20px; }
+.item {
+  display:flex; justify-content:space-between;
+  padding:17px 5px; border-bottom:1px solid #f0ebf8;
+}
+.item:last-child { border:0; }
+.amount { font-weight:700; }
+
+button {
+  position:fixed; bottom:30px; right:35px;
+  background:#773ce0; color:white; border:0;
+  width:58px; height:58px; border-radius:50%;
+  font-size:30px; cursor:pointer;
+  box-shadow:0 8px 20px #773ce055;
+}
+
+@media(max-width:700px) {
+  .sidebar { display:none; }
+  main { padding:20px; }
+  header h1 { font-size:24px; }
+  .stats { flex-direction:column; }
+  .balance h2 { font-size:32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <aside class="sidebar">
+    <div class="logo">▥ Expense Tracker</div>
+    <nav>
+      <a class="active" href="#">⌂ Home</a>
+      <a href="#">＋ Add Transaction</a>
+      <a href="#">▥ Analytics</a>
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Welcome Back!</h1>
+        <p>Track your expenses and stay on budget.</p>
+      </div>
+      <div class="date">📅 Dec 2026</div>
+    </header>
+
+    <section class="balance">
+      <p>Total Balance</p>
+      <h2>₹45,800.00</h2>
+      <p>↗ +12% from last month</p>
+    </section>
+
+    <section class="stats">
+      <div class="card">
+        <p>Income</p>
+        <h2 class="income">₹60,000.00</h2>
+      </div>
+      <div class="card">
+        <p>Expenses</p>
+        <h2 class="expense">₹14,200.00</h2>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h2>Recent Transactions</h2>
+
+      <div class="item">
+        <span>🍔 Food & Dining</span>
+        <span class="amount expense">- ₹500</span>
+      </div>
+      <div class="item">
+        <span>💼 Salary</span>
+        <span class="amount income">+ ₹60,000</span>
+      </div>
+      <div class="item">
+        <span>🚗 Transportation</span>
+        <span class="amount expense">- ₹1,200</span>
+      </div>
+      <div class="item">
+        <span>🛍 Shopping</span>
+        <span class="amount expense">- ₹2,500</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button onclick="alert('Add transaction feature coming soon!')">+</button>
+
+</body>
+</html>
+
